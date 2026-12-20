@@ -214,6 +214,7 @@ function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customer
 
 var SB=null;
 try{if(window.supabase&&window.supabase.createClient){SB=window.supabase.createClient('https://ihvljayrubdrmimqhons.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodmxqYXlydWJkcm1pbXFob25zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjg0MTUsImV4cCI6MjExMTYwNDQxNX0.qzlRtK8qrX74GKqgEpKJVxa8y3rGP3j5d0xuGF1etG0');}}catch(e){SB=null;}
+try{if(SB){SB.auth.onAuthStateChange(async function(ev){if(ev==='PASSWORD_RECOVERY'){var np=prompt('Naya password likhein (khata ka, dono se alag)');if(np){var r=await SB.auth.updateUser({password:np});alert(r.error?('Password nahi bana: '+r.error.message):'Password ban gaya. Ab login karein');}}});}}catch(e){}
 var sbUser=null, syncTimer=null, syncRetry=null;
 var META=KEY+'Meta';
 function meta(){try{return JSON.parse(localStorage.getItem(META))||{};}catch(e){return{};}}
