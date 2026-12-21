@@ -177,9 +177,9 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 
 <div class="modal" id="mCalc"><div class="sheet">
   <h2>Calculator</h2>
-  <div id="calcDisp">0</div>
+  <div id="calcHist" style="text-align:right;color:#777;font-size:15px;min-height:90px;max-height:120px;overflow:auto;line-height:1.7;padding:4px 2px"></div><div id="calcDisp">0</div>
   <div class="calcgrid">
-    <button class="clr" onclick="calcKey('C')">C</button>
+    <button class="clr" onclick="calcKey('C')">AC</button>
     <button class="op" onclick="calcKey('back')">&#9003;</button>
     <button class="op" onclick="calcKey('%')">%</button>
     <button class="op" onclick="calcKey('/')">&#247;</button>
@@ -574,11 +574,11 @@ function importBackup(ev){
   r.readAsText(f);
   ev.target.value='';
 }
-var calcExpr='';
+var calcExpr='';var calcHist=[];
 function openCalc(){calcExpr='';calcShow();openModal('mCalc');}
 function calcShow(){
   var d=calcExpr.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7');
-  document.getElementById('calcDisp').textContent=d||'0';
+  document.getElementById('calcDisp').textContent=d||'0';var h=document.getElementById('calcHist');if(h){h.innerHTML=calcHist.join('<br>');h.scrollTop=h.scrollHeight;}
 }
 function calcKey(k){
   if(k==='C'){calcExpr='';}
@@ -588,7 +588,7 @@ function calcKey(k){
     try{
       var v=Function('"use strict";return('+calcExpr.replace(/%/g,'/100')+')')();
       if(typeof v!=='number'||!isFinite(v))throw new Error('bad');
-      calcExpr=String(Math.round(v*100)/100);
+      var res=String(Math.round(v*100)/100);calcHist.push(calcExpr.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7')+' = '+res);if(calcHist.length>8)calcHist.shift();calcExpr=res;
     }catch(e){calcExpr='';document.getElementById('calcDisp').textContent='Galti';return;}
   }
   else{
