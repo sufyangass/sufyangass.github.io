@@ -583,7 +583,7 @@ function calcShow(){
   var lv=document.getElementById('calcLive');if(lv){lv.textContent='';try{if(calcExpr&&/[+\-*/%]/.test(calcExpr.slice(1))){var e=calcExpr.replace(/[+\-*/%.]+$/,'');var v=Function('"use strict";return('+e.replace(/%/g,'/100')+')')();if(typeof v==='number'&&isFinite(v))lv.textContent='= '+(Math.round(v*100)/100);}}catch(err){}}
 }
 function calcKey(k){
-  if(k==='C'){calcExpr='';}
+  if(k==='C'){calcExpr='';calcHist=[];}
   else if(k==='back'){calcExpr=calcExpr.slice(0,-1);}
   else if(k==='='){
     if(!calcExpr)return;
