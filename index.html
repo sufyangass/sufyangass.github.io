@@ -115,6 +115,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 <div id="tools" class="screen">
   <header><h1>Backup / Settings</h1><p>Data server par mehfooz hai, Gmail login se wapas aa jata hai</p></header>
   <div class="wrap" style="padding-top:14px">
+    <button class="toolbtn" onclick="khataLogout()">&#128682; Logout (dobara Gmail + password test)</button>
     <button class="toolbtn" onclick="exportBackup()">&#11015; Backup file save karein</button>
     <button class="toolbtn" onclick="document.getElementById('impFile').click()">&#11014; Backup wapas lagayein (Restore)</button>
     <input type="file" id="impFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
@@ -549,6 +550,7 @@ function waMsg(entryId){
   window.open(url,'_blank');
 }
 async function khataPassword(){try{if(!SB){alert('Net on karein, phir password banayein');return;}var np=prompt('Naya password likhein (khata ka, dono se alag, kam se kam 6 harf)');if(!np)return;if(np.length<6){alert('Password kam se kam 6 harf ka ho');return;}var r=await SB.auth.updateUser({password:np});alert(r.error?('Password nahi bana: '+r.error.message):'Password ban gaya. Ab ye password yaad rakhein.');}catch(e){alert('Password nahi bana, net check karein');}}
+async function khataLogout(){if(!confirm('Logout karne se Gmail + password dobara mangega. Hisaab server par mehfooz hai. Pakka?'))return;try{if(SB)await SB.auth.signOut();}catch(e){}location.reload();}
 function exportBackup(){
   var blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
   var a=document.createElement('a');
