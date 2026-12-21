@@ -257,7 +257,7 @@ function renderNotes(){
   if(!db.notes)db.notes=[];
   var el=document.getElementById('noteList');
   if(!db.notes.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi koi note nahi hai.</div>';return;}
-  el.innerHTML=db.notes.slice().reverse().map(function(n){
+  el.innerHTML=db.notes.slice().reverse().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);}).map(function(n){
     var lines=(n.text||'').split('\n').filter(function(x){return x.trim();});
     var checks=n.checks||[];
     var previewLines=lines.slice(0,4);var list=(n.type==='check'||(n.checks&&n.checks.some(function(x){return x;})))?previewLines.map(function(line,i){
@@ -268,13 +268,14 @@ function renderNotes(){
       '<span style="font-size:15px;'+(done?'color:#8aa396;text-decoration:line-through':'')+'">'+esc(line)+'</span></div>';
     }).join(''):'<p style="margin:0;color:#5b6b62;font-size:15px;white-space:pre-wrap">'+esc(n.text||'')+'</p>';
     return '<div onclick="openNote(\''+n.id+'\')" style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;min-height:110px;cursor:pointer">'+
-    '<h3 style="margin:0 0 6px;font-size:17px">'+esc(n.title||'Note')+'</h3>'+list+
+    '<h3 style="margin:0 0 6px;font-size:17px">'+(n.pinned?'&#128204; ':'')+esc(n.title||'Note')+'</h3>'+list+
     (lines.length>4?'<p style="color:#8aa396;margin:4px 0 0">… aur '+(lines.length-4)+'</p>':'')+'<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p>'+
     '<div style="display:flex;gap:8px;margin-top:10px">'+
-    '<button onclick="event.stopPropagation();editNote(\''+n.id+'\')" style="flex:1;border:1px solid #0b6e4f;background:#fff;color:#0b6e4f;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#9998; Edit</button>'+
+    '<button onclick="event.stopPropagation();pinNote(\''+n.id+'\')" style="flex:1;border:1px solid #b8860b;background:'+(n.pinned?'#fff3cd':'#fff')+';color:#8a6508;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#128204; '+(n.pinned?'Pin hai':'Pin')+'</button>'+'<button onclick="event.stopPropagation();editNote(\''+n.id+'\')" style="flex:1;border:1px solid #0b6e4f;background:#fff;color:#0b6e4f;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#9998; Edit</button>'+
     '<button onclick="event.stopPropagation();delNote(\''+n.id+'\')" style="flex:1;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#128465; Delete</button></div></div>';
   }).join('');
 }
+function pinNote(id){(db.notes||[]).forEach(function(n){if(n.id===id)n.pinned=!n.pinned;});save();renderNotes();}
 function toggleCheck(id,i){
   (db.notes||[]).forEach(function(n){
     if(n.id===id){if(!n.checks)n.checks=[];n.checks[i]=!n.checks[i];}
