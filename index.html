@@ -177,7 +177,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 
 <div class="modal" id="mCalc"><div class="sheet">
   <h2>Calculator</h2>
-  <div id="calcHist" style="text-align:right;color:#777;font-size:15px;min-height:90px;max-height:120px;overflow:auto;line-height:1.7;padding:4px 2px"></div><div id="calcDisp">0</div>
+  <div id="calcHist" style="text-align:right;color:#777;font-size:15px;min-height:90px;max-height:120px;overflow:auto;line-height:1.7;padding:4px 2px"></div><div id="calcDisp">0</div><div id="calcLive" style="text-align:right;color:#0b6e4f;font-size:22px;font-weight:700;min-height:30px;padding:2px"></div>
   <div class="calcgrid">
     <button class="clr" onclick="calcKey('C')">AC</button>
     <button class="op" onclick="calcKey('back')">&#9003;</button>
@@ -579,6 +579,7 @@ function openCalc(){calcExpr='';calcShow();openModal('mCalc');}
 function calcShow(){
   var d=calcExpr.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7');
   document.getElementById('calcDisp').textContent=d||'0';var h=document.getElementById('calcHist');if(h){h.innerHTML=calcHist.join('<br>');h.scrollTop=h.scrollHeight;}
+  var lv=document.getElementById('calcLive');if(lv){lv.textContent='';try{if(calcExpr&&/[+\-*/%]/.test(calcExpr.slice(1))){var e=calcExpr.replace(/[+\-*/%.]+$/,'');var v=Function('"use strict";return('+e.replace(/%/g,'/100')+')')();if(typeof v==='number'&&isFinite(v))lv.textContent='= '+(Math.round(v*100)/100);}}catch(err){}}
 }
 function calcKey(k){
   if(k==='C'){calcExpr='';}
