@@ -1,4 +1,4 @@
-var CACHE = 'butt-gass-khata-v43';
+var CACHE = 'butt-gass-khata-v44';
 var FILES = ['index.html', 'khata-manifest.json', 'khata-icon-192.png', 'khata-icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', function (e) {
         return res;
       }).catch(function () { return hit || caches.match('index.html'); });
       // ?v= wala fresh link hamesha network se nayi copy laye.
-      if (url.searchParams.has('v')) return network;
+      if (url.searchParams.has('v') || e.request.mode==='navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) return network;
       // Warna cache first: khata foran khule, slow net ka wait na karna pare.
       // Nayi copy background mein aa kar agli dafa ke liye save ho jati hai.
       return hit || network;
